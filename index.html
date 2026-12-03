@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pestana CR7 Lifestyle Hotels</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR (HEADER) -->
+    <header class="top-bar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo Pestana CR7" class="logo-img">
+            <div class="logo-texto">
+                <h1>PESTANA <span>CR7</span></h1>
+                <h2 class="subtitulo-logo">Lifestyles Hotels</h2>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#" onclick="mostrarInicio()">Inicio</a></li>
+                <li><a href="#" onclick="irA('catalogo')">Catálogo</a></li>
+                <li><a href="#" onclick="irA('quienes-somos')">Sobre Nosotros</a></li>
+            </ul>
+        </nav>
+
+        <div class="top-icons">
+            <div class="search-box">
+                <input type="text" id="buscador-input" placeholder="Buscar..." onkeyup="buscarHoteles()">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="icon-btn cart" onclick="abrirCarrito()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="contador-carrito">0</span>
+            </div>
+            
+            <div class="user-container">
+                <div class="icon-btn user" id="btn-usuario-anonimo" onclick="abrirRegistro()">
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="avatar-usuario" id="avatar-usuario" onclick="toggleMenuUsuario()" style="display: none;">
+                    <span id="inicial-usuario">U</span>
+                </div>
+
+                <div class="menu-usuario" id="menu-usuario" style="display: none;">
+                    <p id="nombre-usuario-menu">Hola, Usuario</p>
+                    <button onclick="cerrarSesion()">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PANTALLA DE INICIO (HERO) -->
+    <section id="inicio" class="hero-fullscreen">
+        <div class="hero-content">
+            <h2>VIVE LA EXPERIENCIA CR7</h2>
+            <p>Lujo, deporte y estilo de vida en un solo lugar.</p>
+            <button class="btn-principal" onclick="mostrarCatalogo()">EXPLORAR AHORA</button>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR OCULTO (Catálogo y Sobre Nosotros) -->
+    <div id="contenido-oculto" style="display: none;">
+        
+        <main id="catalogo" class="catalogo-seccion">
+            <div class="contenedor">
+                <h2 class="titulo-centrado">Nuestras Experiencias</h2>
+                <p class="subtitulo">Diseñadas para superar tus expectativas.</p>
+
+                <!-- Categoría: Habitaciones -->
+                <h3 class="categoria-titulo">Habitaciones y Suites</h3>
+                <div class="grid-productos">
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Suite" onclick="abrirDetalles(this.src, 'Suite Lifestyle', '$4,500 MXN')">
+                        <div class="tarjeta-info">
+                            <h4>Suite Lifestyle</h4>
+                            <p>Estancia por noche. Check-in digital con QR.</p>
+                            <span class="precio">$4,500 MXN</span>
+                            <button class="btn-comprar" onclick="agregarAlCarrito('Suite Lifestyle', 4500)">Reservar</button>
+                            <button class="btn-resenas" onclick="abrirResenas('Suite Lifestyle')"><i class="fas fa-star"></i> Ver Reseñas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Paquetes -->
+                <h3 class="categoria-titulo">Paquetes Todo Incluido</h3>
+                <div class="grid-productos">
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Paquete" onclick="abrirDetallesPaquete(this.src, 'Paquete CR7 VIP', '$9,000 MXN')">
+                        <div class="tarjeta-info">
+                            <h4>Paquete CR7 VIP</h4>
+                            <p>Todo incluido + amenidades de bienvenida.</p>
+                            <span class="precio">$9,000 MXN</span>
+                            <button class="btn-comprar" onclick="agregarAlCarrito('Paquete CR7 VIP', 9000)">Reservar</button>
+                            <button class="btn-resenas" onclick="abrirResenas('Paquete CR7 VIP')"><i class="fas fa-star"></i> Ver Reseñas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Gastronomía -->
+                <h3 class="categoria-titulo">Gastronomía y Entretenimiento</h3>
+                <div class="grid-productos">
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Gastronomía" onclick="abrirDetallesCena(this.src, 'Cena Maridaje', '$2,200 MXN')">
+                        <div class="tarjeta-info">
+                            <h4>Cena Maridaje</h4>
+                            <p>Experiencia culinaria exclusiva de autor.</p>
+                            <span class="precio">$2,200 MXN</span>
+                            <button class="btn-comprar" onclick="agregarAlCarrito('Cena Maridaje', 2200)">Añadir al Carrito</button>
+                            <button class="btn-resenas" onclick="abrirResenas('Cena Maridaje')"><i class="fas fa-star"></i> Ver Reseñas</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Categoría: Bienestar y Deporte -->
+                <h3 class="categoria-titulo">Bienestar y Deporte</h3>
+                <div class="grid-productos">
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Deporte" onclick="abrirDetallesEntrenamiento(this.src, 'Entrenamiento CR7', '$1,500 MXN')">
+                        <div class="tarjeta-info">
+                            <h4>Entrenamiento CR7</h4>
+                            <p>Sesión personalizada en nuestro gimnasio.</p>
+                            <span class="precio">$1,500 MXN</span>
+                            <button class="btn-comprar" onclick="agregarAlCarrito('Entrenamiento CR7', 1500)">Añadir al Carrito</button>
+                            <button class="btn-resenas" onclick="abrirResenas('Entrenamiento CR7')"><i class="fas fa-star"></i> Ver Reseñas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="quienes-somos" class="info-seccion">
+            <div class="contenedor-texto">
+                <h2>Sobre Nosotros</h2>
+                <p>Pestana CR7 Lifestyle Hotels ofrece un concepto deportivo enfocándonos en experiencias personalizadas, rapidez digital y atención de primera clase.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER CON REDES SOCIALES Y POLÍTICAS -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Pestana CR7 Lifestyle Hotels. Todos los derechos reservados.</p>
+            
+            <p style="margin-top: 5px;">
+                <a href="#" onclick="abrirPoliticas()" style="color: #888; text-decoration: none; font-size: 12px; transition: color 0.3s;" onmouseover="this.style.color='var(--dorado)'" onmouseout="this.style.color='#888'">Políticas y Aviso de Privacidad</a>
+            </p>
+
+            <div class="redes-sociales">
+                <a href="https://www.instagram.com/cr7_lifstayls_hotels?lqvp=MWxhMnF5cmdidGpwNQ==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1LgRKysWAM/?mibextid=wwXIfr" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: CARRITO Y PAGO -->
+    <div id="modal-carrito" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarCarrito()">&times;</span>
+            <h2 id="titulo-carrito">Tu Carrito</h2>
+            
+            <div id="lista-carrito">
+                <p class="carrito-vacio">Tu carrito está vacío.</p>
+            </div>
+            
+            <div class="carrito-total" id="zona-total">
+                <h3>Total: <span id="total-precio">$0 MXN</span></h3>
+                <button class="btn-pagar" onclick="mostrarPago()">Proceder al Pago</button>
+            </div>
+
+            <div id="zona-pago" style="display: none; text-align: left;">
+                <h3 style="margin-bottom: 15px; text-align: center;">Selecciona tu método de pago</h3>
+                
+                <label class="metodo-pago">
+                    <input type="radio" name="pago" value="tarjeta" checked>
+                    <i class="fas fa-credit-card"></i> Tarjeta de Crédito / Débito
+                </label>
+                <div id="form-tarjeta" style="padding: 10px 30px 15px 30px; background: #f9f9f9; border-radius: 4px; margin-bottom: 15px;">
+                    <input type="text" placeholder="Número de tarjeta" style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #ccc;">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="MM/YY" style="width: 50%; padding: 8px; border: 1px solid #ccc;">
+                        <input type="text" placeholder="CVV" style="width: 50%; padding: 8px; border: 1px solid #ccc;">
+                    </div>
+                </div>
+
+                <label class="metodo-pago">
+                    <input type="radio" name="pago" value="paypal">
+                    <i class="fab fa-paypal"></i> PayPal
+                </label>
+                
+                <label class="metodo-pago">
+                    <input type="radio" name="pago" value="hotel">
+                    <i class="fas fa-hotel"></i> Pagar en Recepción del Hotel
+                </label>
+
+                <button class="btn-pagar" onclick="confirmarPago()" style="margin-top: 20px;">Confirmar Pago Seguro</button>
+            </div>
+
+            <div id="zona-ticket" style="display: none; text-align: center;">
+                <p style="color: #666; margin-bottom: 15px;">¡Pago Exitoso! Escanea este código en recepción:</p>
+                <div id="qrcode" style="display: flex; justify-content: center; margin-bottom: 20px;"></div>
+                <button class="btn-pagar" onclick="cerrarCarrito()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTRO -->
+    <div id="modal-registro" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarRegistro()">&times;</span>
+            <h2>Crear Cuenta</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">Regístrate para obtener acceso a ofertas exclusivas.</p>
+            
+            <form id="formulario-registro" onsubmit="event.preventDefault(); registrarUsuario();">
+                <input type="text" id="input-nombre" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-pagar">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: RESEÑAS -->
+    <div id="modal-resenas" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarResenas()">&times;</span>
+            <h2 id="titulo-resenas">Reseñas del Hotel</h2>
+            
+            <div class="calificacion-general">
+                <span class="nota">4.8</span>
+                <div class="estrellas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>Basado en 124 observaciones</p>
+            </div>
+
+            <div id="lista-resenas" class="lista-resenas"></div>
+
+            <div class="form-resena">
+                <h3>Deja tu observación</h3>
+                <form onsubmit="event.preventDefault(); guardarResena();">
+                    <div class="estrellas-input">
+                        <i class="far fa-star" onclick="calificar(1)"></i>
+                        <i class="far fa-star" onclick="calificar(2)"></i>
+                        <i class="far fa-star" onclick="calificar(3)"></i>
+                        <i class="far fa-star" onclick="calificar(4)"></i>
+                        <i class="far fa-star" onclick="calificar(5)"></i>
+                    </div>
+                    <textarea id="texto-resena" placeholder="¿Qué te pareció tu experiencia?" required></textarea>
+                    <button type="submit" class="btn-pagar">Publicar Reseña</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DETALLES DE LA SUITE Y PAQUETE -->
+    <div id="modal-detalles" class="modal">
+        <div class="modal-contenido" style="max-width: 600px; padding: 0; display: flex; flex-direction: column; max-height: 90vh;">
+            <span class="cerrar" onclick="cerrarDetalles()" style="color: white; text-shadow: 0 0 5px black; z-index: 10;">&times;</span>
+            
+            <img id="detalle-img" src="" alt="Imagen del producto" style="width: 100%; height: 300px; object-fit: cover; flex-shrink: 0;">
+            
+            <div style="padding: 30px; overflow-y: auto; flex-grow: 1;">
+                <h2 id="detalle-titulo" style="text-align: left; margin-bottom: 10px;"></h2>
+                <p id="detalle-precio" style="font-size: 20px; font-weight: bold; color: var(--rojo); margin-bottom: 20px;"></p>
+                
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 10px; color: var(--negro);">Incluye:</h3>
+                <p id="detalle-descripcion" style="color: #555; font-size: 15px; line-height: 1.6; text-align: justify; margin-bottom: 20px;"></p>
+                
+                <button class="btn-pagar" onclick="cerrarDetalles()" style="margin-top: 10px;">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CARACTERÍSTICAS -->
+    <div id="modal-caracteristicas" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarCaracteristicas()">&times;</span>
+            <h2 id="titulo-caracteristicas">Características</h2>
+            <div id="lista-caracteristicas" style="text-align: left; margin-top: 20px;"></div>
+            <button class="btn-pagar" onclick="cerrarCaracteristicas()" style="margin-top: 20px;">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- MODAL: POLÍTICAS Y AVISO DE PRIVACIDAD -->
+    <div id="modal-politicas" class="modal">
+        <div class="modal-contenido" style="max-width: 700px;">
+            <span class="cerrar" onclick="cerrarPoliticas()">&times;</span>
+            <h2 style="text-align: center;">Políticas y Aviso de Privacidad</h2>
+            
+            <div style="text-align: left; max-height: 50vh; overflow-y: auto; padding-right: 15px; margin-top: 20px;">
+                <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--dorado);">1. Políticas de Reservación</h3>
+                <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px;">
+                    Todas las reservaciones están sujetas a disponibilidad. Una vez realizado el pago, recibirás un código QR digital que funciona como tu pase de check-in prioritario. Las cancelaciones deben realizarse con al menos 48 horas de anticipación para evitar cargos adicionales.
+                </p>
+
+                <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--dorado);">2. Aviso de Privacidad</h3>
+                <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px;">
+                    En Pestana CR7 Lifestyle Hotels nos comprometemos a proteger tus datos personales. La información que nos proporcionas (nombre, correo electrónico y datos de pago) es utilizada únicamente para procesar tu reservación y personalizar tu experiencia. No compartimos tu información con terceros ajenos a la operación del hotel.
+                </p>
+
+                <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--dorado);">3. Métodos de Pago y Seguridad</h3>
+                <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px;">
+                    Aceptamos tarjetas de crédito/débito, PayPal y pago directo en recepción. Todas las transacciones digitales se realizan a través de conexiones encriptadas para garantizar la seguridad de tus datos bancarios.
+                </p>
+
+                <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--dorado);">4. Uso de Imágenes y Redes Sociales</h3>
+                <p style="font-size: 14px; color: #555; line-height: 1.6;">
+                    Al hospedarte con nosotros, puedes ser capturado en material fotográfico para promociones internas. Si no deseas aparecer, por favor notifícalo en recepción.
+                </p>
+            </div>
+            
+            <button class="btn-pagar" onclick="cerrarPoliticas()" style="margin-top: 20px;">Entendido</button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PARA LA NOTIFICACIÓN (TOAST) -->
+    <div id="toast-notificacion" class="toast">¡Agregado al carrito con éxito!</div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
